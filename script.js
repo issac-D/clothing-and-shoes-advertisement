@@ -2,21 +2,17 @@
 const filterButtons = document.querySelectorAll('.filter-btn');
 const productCards = document.querySelectorAll('.product-card');
 
-// Listen for filter button clicks
 filterButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
-    // Remove active styling from all buttons
-    filterButtons.forEach((b) => b.classList.remove('text-blue-600', 'font-semibold'));
-    btn.classList.add('text-blue-600', 'font-semibold');
+    filterButtons.forEach((b) => b.classList.remove('text-blue-600', 'font-semibold', 'underline'));
+    btn.classList.add('text-blue-600', 'font-semibold', 'underline');
 
     const category = btn.textContent.toLowerCase();
 
     productCards.forEach((card) => {
-      // If 'All' is clicked, show all products
       if (category === 'all') {
         card.classList.remove('hidden');
       } else {
-        // Check if product contains category in its image src
         const img = card.querySelector('img');
         if (img && img.src.toLowerCase().includes(category)) {
           card.classList.remove('hidden');
@@ -39,10 +35,8 @@ function showTestimonial(index) {
   });
 }
 
-// Initial display
 showTestimonial(currentTestimonial);
 
-// Auto-slide every 4 seconds
 setInterval(() => {
   currentTestimonial = (currentTestimonial + 1) % testimonials.length;
   showTestimonial(currentTestimonial);
@@ -61,13 +55,54 @@ form.addEventListener('submit', (e) => {
     return;
   }
 
-  // Simple email validation
   if (!/\S+@\S+\.\S+/.test(email)) {
     alert('Please enter a valid email address.');
     return;
   }
 
-  // Simulate submission
   alert(`Thank you for subscribing, ${email}! 🎉`);
   emailInput.value = '';
+});
+
+// ========== SCROLL REVEAL ANIMATIONS ==========
+const scrollElements = document.querySelectorAll('section, .product-card, footer');
+
+const revealOnScroll = (entries, observer) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('animate-fadeUp');
+      entry.target.style.opacity = 1;
+      observer.unobserve(entry.target);
+    }
+  });
+};
+
+const observer = new IntersectionObserver(revealOnScroll, {
+  threshold: 0.2,
+});
+
+scrollElements.forEach((el) => {
+  el.style.opacity = 0;
+  observer.observe(el);
+});
+// Dark/Light mode toggle
+const themeToggle = document.getElementById("themeToggle");
+const html = document.documentElement;
+
+// Load previous mode from localStorage
+if (localStorage.theme === "dark") {
+  html.classList.add("dark");
+  themeToggle.innerHTML = '<i class="fas fa-sun"></i>'; // set correct icon on reload
+}
+
+themeToggle.addEventListener("click", () => {
+  html.classList.toggle("dark");
+  
+  // Save preference
+  localStorage.theme = html.classList.contains("dark") ? "dark" : "light";
+
+  // Change icon dynamically
+  themeToggle.innerHTML = html.classList.contains("dark")
+    ? '<i class="fas fa-sun"></i>'
+    : '<i class="fas fa-moon"></i>';
 });

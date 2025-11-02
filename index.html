@@ -1,219 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>StyleStep | Clothing & Shoes</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Custom JS -->
-    <script defer src="js/script.js"></script>
-  </head>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FashionHub - Clothing & Shoes</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2e0e6a6b0.js" crossorigin="anonymous"></script>
 
-  <body class="bg-white text-gray-800 font-sans">
-    <!-- ===== Header / Hero Section ===== -->
-    <header
-      class="relative h-screen bg-cover bg-center flex flex-col justify-center items-center text-center overflow-hidden"
-      style="background-image: url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1350&q=80');"
-    >
-      <div class="bg-black bg-opacity-60 absolute inset-0 animate-fadeIn"></div>
-      <div class="relative z-10 animate-fadeUp">
-        <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-4 drop-shadow-lg">
-          Style That Speaks
-        </h1>
-        <p class="text-xl text-gray-200 mb-8">
-          Discover the latest fashion trends in clothing and shoes
-        </p>
-        <a
-          href="#products"
-          class="px-8 py-4 bg-blue-600 text-white rounded-full hover:bg-blue-700 hover:scale-105 transition-all duration-300 shadow-lg"
-        >
-          Shop Now
-        </a>
-      </div>
-    </header>
+  <style>
+  .animate-fadeIn {
+    animation: fadeIn 0.6s ease-in;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
 
-    <!-- ===== Product Showcase Section ===== -->
-    <section id="products" class="py-20 px-6 md:px-16 bg-gray-50">
-      <h2 class="text-4xl font-bold text-center mb-12 tracking-tight">
-        Our Collection
-      </h2>
+</head>
+<body class="bg-white text-gray-800 transition-colors duration-500 dark:bg-gray-900 dark:text-gray-100">
 
-      <!-- Category Filter -->
-      <div
-        id="category-filter"
-        class="flex justify-center gap-6 mb-12 flex-wrap"
-      >
-        <button class="filter-btn text-blue-600 font-semibold underline underline-offset-4">
-          All
-        </button>
-        <button class="filter-btn hover:text-blue-600 transition">Shoes</button>
-        <button class="filter-btn hover:text-blue-600 transition">Jackets</button>
-        <button class="filter-btn hover:text-blue-600 transition">
-          Accessories
-        </button>
-      </div>
+  <!-- Header -->
+  <header class="flex justify-between items-center px-8 py-4 shadow-md bg-white dark:bg-gray-800">
+    <h1 class="text-2xl font-bold text-blue-600">FashionHub</h1>
+    <button id="themeToggle" class="text-xl p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700 bg-black">
+      <i class="fas fa-moon"></i>
+    </button>
+  </header>
 
-      <!-- Products Grid -->
-      <div
-        id="product-grid"
-        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10"
-      >
-        <!-- Product Cards -->
-        <div
-          class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:scale-105 transition duration-300"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1606813902919-00cfdd8a3a2e?auto=format&fit=crop&w=800&q=80"
-            alt="Shoes"
-            class="w-full h-64 object-cover"
-          />
-          <div class="p-4 text-center">
-            <h3 class="text-lg font-semibold mb-1">Sporty Sneakers</h3>
-            <p class="text-gray-600">$59.99</p>
-          </div>
-        </div>
+  <!-- Hero Section -->
+  <section class="relative h-[80vh] bg-cover bg-center flex items-center justify-center text-center" style="background-image: url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80');">
+    <div class="bg-black bg-opacity-50 p-8 rounded-xl text-white">
+      <h2 class="text-4xl font-bold mb-4">Style that speaks.</h2>
+      <p class="text-lg mb-6">Discover clothing & shoes that define you.</p>
+      <a href="#products" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full transition duration-300">Shop Now</a>
+    </div>
+  </section>
 
-        <div
-          class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:scale-105 transition duration-300"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1593032465171-8a8e8f9bafba?auto=format&fit=crop&w=800&q=80"
-            alt="Jacket"
-            class="w-full h-64 object-cover"
-          />
-          <div class="p-4 text-center">
-            <h3 class="text-lg font-semibold mb-1">Classic Leather Jacket</h3>
-            <p class="text-gray-600">$89.99</p>
-          </div>
-        </div>
+  <!-- Filter Section -->
+  <!-- Product Section -->
+<section class="py-16 px-4 bg-gray-50 dark:bg-gray-900">
+  <h2 class="text-3xl font-bold text-center mb-8">Featured Products</h2>
+  <div class="flex justify-center gap-4 mb-10">
+    <button class="filter-btn text-blue-600 font-semibold underline">All</button>
+    <button class="filter-btn">Shoes</button>
+    <button class="filter-btn">Jackets</button>
+    <button class="filter-btn">Accessories</button>
+  </div>
 
-        <div
-          class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:scale-105 transition duration-300"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1618354691373-b9d2a4ef10ca?auto=format&fit=crop&w=800&q=80"
-            alt="Accessory"
-            class="w-full h-64 object-cover"
-          />
-          <div class="p-4 text-center">
-            <h3 class="text-lg font-semibold mb-1">Luxury Handbag</h3>
-            <p class="text-gray-600">$49.99</p>
-          </div>
-        </div>
+  <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
 
-        <div
-          class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:scale-105 transition duration-300"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1603252110263-fb6b88dc7d35?auto=format&fit=crop&w=800&q=80"
-            alt="Accessory"
-            class="w-full h-64 object-cover"
-          />
-          <div class="p-4 text-center">
-            <h3 class="text-lg font-semibold mb-1">Minimalist Watch</h3>
-            <p class="text-gray-600">$74.99</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- Shoes -->
+    <div class="product-card bg-white dark:bg-gray-800 p-4 rounded-xl shadow hover:shadow-lg transition" data-category="shoes">
+      <img src="https://images.unsplash.com/photo-1606813904199-0e2f8b427fb1?auto=format&fit=crop&w=800&q=60" class="w-full h-56 object-cover rounded-lg mb-4">
+      <h3 class="text-lg font-semibold mb-1">Classic White Sneakers</h3>
+      <p class="text-gray-600 dark:text-gray-400">$59.99</p>
+    </div>
 
-    <!-- ===== Testimonials Section ===== -->
-    <section class="py-20 px-6 bg-white text-center">
-      <h2 class="text-4xl font-bold mb-10">What Our Customers Say</h2>
-      <div id="testimonial-carousel" class="max-w-3xl mx-auto">
-        <div class="testimonial hidden animate-fadeUp">
-          <p class="italic text-lg">
-            “Absolutely love the quality! These sneakers are my new favorites.”
-          </p>
-          <h4 class="mt-4 font-semibold text-blue-600">— Sarah M.</h4>
-        </div>
-        <div class="testimonial hidden animate-fadeUp">
-          <p class="italic text-lg">
-            “Fast shipping and the clothes fit perfectly!”
-          </p>
-          <h4 class="mt-4 font-semibold text-blue-600">— Daniel K.</h4>
-        </div>
-        <div class="testimonial hidden animate-fadeUp">
-          <p class="italic text-lg">
-            “Great design and comfort — highly recommend!”
-          </p>
-          <h4 class="mt-4 font-semibold text-blue-600">— Lina R.</h4>
-        </div>
-      </div>
-    </section>
+    <div class="product-card bg-white dark:bg-gray-800 p-4 rounded-xl shadow hover:shadow-lg transition" data-category="shoes">
+      <img src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?auto=format&fit=crop&w=800&q=60" class="w-full h-56 object-cover rounded-lg mb-4">
+      <h3 class="text-lg font-semibold mb-1">Sporty Running Shoes</h3>
+      <p class="text-gray-600 dark:text-gray-400">$74.99</p>
+    </div>
 
-    <!-- ===== Newsletter Section ===== -->
-    <section
-      class="py-20 px-6 bg-blue-600 text-white text-center relative overflow-hidden"
-    >
-      <div
-        class="absolute inset-0 bg-gradient-to-br from-blue-700 to-blue-500 opacity-80"
-      ></div>
-      <div class="relative z-10">
-        <h2 class="text-4xl font-bold mb-4">Join Our Newsletter</h2>
-        <p class="mb-8 text-gray-100">
-          Stay updated with the latest offers and trends
-        </p>
-        <form
-          id="newsletter-form"
-          class="max-w-lg mx-auto flex flex-col sm:flex-row gap-3"
-        >
-          <input
-            type="email"
-            placeholder="Enter your email"
-            class="p-3 rounded-lg flex-1 text-gray-800 focus:outline-none"
-            required
-          />
-          <button
-            type="submit"
-            class="px-6 py-3 bg-black rounded-lg hover:bg-gray-800 transition duration-300"
-          >
-            Subscribe
-          </button>
-        </form>
-      </div>
-    </section>
+    <div class="product-card bg-white dark:bg-gray-800 p-4 rounded-xl shadow hover:shadow-lg transition" data-category="shoes">
+      <img src="https://images.unsplash.com/photo-1589187155477-0427b22b23e0?auto=format&fit=crop&w=800&q=60" class="w-full h-56 object-cover rounded-lg mb-4">
+      <h3 class="text-lg font-semibold mb-1">Leather High-Tops</h3>
+      <p class="text-gray-600 dark:text-gray-400">$89.99</p>
+    </div>
 
-    <!-- ===== Footer ===== -->
-    <footer class="bg-gray-900 text-gray-300 py-10 text-center">
-      <div class="mb-4">
-        <a href="#" class="mx-3 hover:text-white transition">Facebook</a>
-        <a href="#" class="mx-3 hover:text-white transition">Instagram</a>
-        <a href="#" class="mx-3 hover:text-white transition">Twitter</a>
-      </div>
-      <p class="text-sm">&copy; 2025 StyleStep. All rights reserved.</p>
-    </footer>
+    <!-- Jackets -->
+    <div class="product-card bg-white dark:bg-gray-800 p-4 rounded-xl shadow hover:shadow-lg transition" data-category="jackets">
+      <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=60" class="w-full h-56 object-cover rounded-lg mb-4">
+      <h3 class="text-lg font-semibold mb-1">Denim Jacket</h3>
+      <p class="text-gray-600 dark:text-gray-400">$49.99</p>
+    </div>
 
-    <!-- Tailwind custom animations -->
-    <style>
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
+    <div class="product-card bg-white dark:bg-gray-800 p-4 rounded-xl shadow hover:shadow-lg transition" data-category="jackets">
+      <img src="https://images.unsplash.com/photo-1609874532760-9f3d3a2f8ad5?auto=format&fit=crop&w=800&q=60" class="w-full h-56 object-cover rounded-lg mb-4">
+      <h3 class="text-lg font-semibold mb-1">Leather Jacket</h3>
+      <p class="text-gray-600 dark:text-gray-400">$129.99</p>
+    </div>
 
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
+    <div class="product-card bg-white dark:bg-gray-800 p-4 rounded-xl shadow hover:shadow-lg transition" data-category="jackets">
+      <img src="https://images.unsplash.com/photo-1618354694504-95db9d78c71b?auto=format&fit=crop&w=800&q=60" class="w-full h-56 object-cover rounded-lg mb-4">
+      <h3 class="text-lg font-semibold mb-1">Bomber Jacket</h3>
+      <p class="text-gray-600 dark:text-gray-400">$99.99</p>
+    </div>
 
-      .animate-fadeUp {
-        animation: fadeUp 1s ease forwards;
-      }
+    <!-- Accessories -->
+    <div class="product-card bg-white dark:bg-gray-800 p-4 rounded-xl shadow hover:shadow-lg transition" data-category="accessories">
+      <img src="https://images.unsplash.com/photo-1616628182501-941f1f8c69a8?auto=format&fit=crop&w=800&q=60" class="w-full h-56 object-cover rounded-lg mb-4">
+      <h3 class="text-lg font-semibold mb-1">Designer Sunglasses</h3>
+      <p class="text-gray-600 dark:text-gray-400">$39.99</p>
+    </div>
 
-      .animate-fadeIn {
-        animation: fadeIn 2s ease forwards;
-      }
-    </style>
-  </body>
+    <div class="product-card bg-white dark:bg-gray-800 p-4 rounded-xl shadow hover:shadow-lg transition" data-category="accessories">
+      <img src="https://images.unsplash.com/photo-1600185365794-1a2a2b52b9ad?auto=format&fit=crop&w=800&q=60" class="w-full h-56 object-cover rounded-lg mb-4">
+      <h3 class="text-lg font-semibold mb-1">Leather Belt</h3>
+      <p class="text-gray-600 dark:text-gray-400">$29.99</p>
+    </div>
+
+    <div class="product-card bg-white dark:bg-gray-800 p-4 rounded-xl shadow hover:shadow-lg transition" data-category="accessories">
+      <img src="https://images.unsplash.com/photo-1600180758890-6f5834d39e06?auto=format&fit=crop&w=800&q=60" class="w-full h-56 object-cover rounded-lg mb-4">
+      <h3 class="text-lg font-semibold mb-1">Smart Watch</h3>
+      <p class="text-gray-600 dark:text-gray-400">$199.99</p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Testimonials -->
+  <section class="py-12 bg-gray-100 dark:bg-gray-800">
+    <h2 class="text-3xl font-bold text-center mb-8">What Our Customers Say</h2>
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="italic mb-4">“FashionHub completely transformed my wardrobe. Their styles are unique and comfortable!”</p>
+      <h4 class="font-semibold">– Sarah M.</h4>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="py-12 px-6 text-center">
+    <h2 class="text-2xl font-bold mb-4">Join Our Newsletter</h2>
+    <p class="mb-6">Stay updated with the latest arrivals and discounts!</p>
+    <form class="flex justify-center flex-wrap gap-2">
+      <input type="email" placeholder="Enter your email" class="px-4 py-2 border rounded-md w-64 focus:outline-none focus:ring-2 focus:ring-blue-600">
+      <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 py-6 text-center">
+    <p>© 2025 FashionHub. All Rights Reserved.</p>
+    <div class="flex justify-center gap-4 mt-3 text-lg">
+      <a href="#" class="hover:text-blue-400"><i class="fab fa-facebook"></i></a>
+      <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="hover:text-blue-400"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
 </html>
